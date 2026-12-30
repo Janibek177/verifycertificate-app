@@ -1,0 +1,31 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="22%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="256" y1="104" x2="392" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <path
+    d="M256 98L374 142V238C374 316 323 379 256 412C189 379 138 316 138 238V142L256 98Z"
+    stroke="url(#shade)"
+    stroke-width="34"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M206 254L244 294L370 156"
+    stroke="#FFFFFF"
+    stroke-width="36"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+</svg>

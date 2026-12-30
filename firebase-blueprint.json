@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered VerifyMe user profile with private email isolated to owner/admin reads.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "lastName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "plan": { "type": "string", "enum": ["free", "pro", "business", "enterprise"] },
+        "bio": { "type": "string", "maxLength": 400 },
+        "jobTitle": { "type": "string", "maxLength": 120 },
+        "publicProfile": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "firstName", "lastName", "displayName", "email", "role", "plan", "publicProfile", "createdAt", "updatedAt"]
+    },
+    "Organization": {
+      "title": "Organization",
+      "description": "Issuing organization profile with admin-controlled verification badge status.",
+      "type": "object",
+      "properties": {
+        "orgId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "description": { "type": "string", "maxLength": 600 },
+        "website": { "type": "string", "maxLength": 300 },
+        "logoDataUrl": { "type": "string", "maxLength": 180000 },
+        "verificationStatus": { "type": "string", "enum": ["unverified", "pending", "verified", "rejected"] },
+        "applicationNote": { "type": "string", "maxLength": 600 },
+        "memberCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orgId", "name", "ownerId", "description", "website", "logoDataUrl", "verificationStatus", "applicationNote", "memberCount", "createdAt", "updatedAt"]
+    },
+    "OrganizationMember": {
+      "title": "OrganizationMember",
+      "description": "Team member role mapping inside an organization.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["owner", "admin", "issuer"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "role", "joinedAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Publicly verifiable issued certificate record (no recipient email or PII stored here).",
+      "type": "object",
+      "properties": {
+        "certId": { "type": "string", "minLength": 6, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "issuerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "issuerName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "issuerType": { "type": "string", "enum": ["individual", "organization"] },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "organizationName": { "type": "string", "maxLength": 140 },
+        "organizationVerified": { "type": "boolean" },
+        "recipientFirstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "recipientLastName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "recipientFullName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "achievementDetails": { "type": "string", "maxLength": 600 },
+        "issueDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "expirationDate": { "type": "string", "maxLength": 10 },
+        "templateId": { "type": "string", "enum": ["classic-gold", "modern-minimal", "professional-blue", "elegant-dark", "academic-style"] },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "fontFamily": { "type": "string", "enum": ["serif", "sans", "editorial"] },
+        "logoDataUrl": { "type": "string", "maxLength": 180000 },
+        "signatureName": { "type": "string", "maxLength": 120 },
+        "signatureDataUrl": { "type": "string", "maxLength": 180000 },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "revocationReason": { "type": "string", "maxLength": 300 },
+        "revokedAt": { "type": "string", "maxLength": 40 },
+        "signatureHash": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "payloadDigest": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "revisionCount": { "type": "number" },
+        "showPublicDetails": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "certId", "issuerUid", "issuerName", "issuerType", "organizationId", "organizationName",
+        "organizationVerified", "recipientFirstName", "recipientLastName", "recipientFullName",
+        "recipientUid", "title", "subject", "description", "achievementDetails", "issueDate",
+        "expirationDate", "templateId", "primaryColor", "fontFamily", "logoDataUrl",
+        "signatureName", "signatureDataUrl", "status", "revocationReason", "revokedAt",
+        "signatureHash", "payloadDigest", "revisionCount", "showPublicDetails", "isDemo",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "CertificatePrivate": {
+      "title": "CertificatePrivate",
+      "description": "Isolated private recipient contact details for a certificate.",
+      "type": "object",
+      "properties": {
+        "issuerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientEmail": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["issuerUid", "recipientEmail", "createdAt"]
+    },
+    "CertificateHistory": {
+      "title": "CertificateHistory",
+      "description": "Append-only issuance and revision history for a certificate.",
+      "type": "object",
+      "properties": {
+        "version": { "type": "number" },
+        "action": { "type": "string", "enum": ["issued", "updated", "revoked", "reinstated"] },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "note": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["version", "action", "actorUid", "actorName", "note", "createdAt"]
+    },
+    "VerificationLog": {
+      "title": "VerificationLog",
+      "description": "User verification request log entry.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "certId": { "type": "string", "maxLength": 64 },
+        "method": { "type": "string", "enum": ["id", "qr-scan", "qr-upload", "document-ocr"] },
+        "resultStatus": { "type": "string", "enum": ["VERIFIED", "REVOKED", "EXPIRED", "UNVERIFIED", "NOT_FOUND"] },
+        "certificateTitle": { "type": "string", "maxLength": 160 },
+        "recipientName": { "type": "string", "maxLength": 160 },
+        "issuerName": { "type": "string", "maxLength": 140 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "userId", "certId", "method", "resultStatus", "certificateTitle", "recipientName", "issuerName", "notes", "createdAt"]
+    },
+    "AbuseReport": {
+      "title": "AbuseReport",
+      "description": "User-submitted report flagging a suspicious or disputed certificate.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "certId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "reporterUid", "certId", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Platform security and administration audit trail.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "actorUid", "actorName", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account profiles."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Admin role assignment markers."
+    },
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/Organization" },
+      "description": "Issuing organizations with admin-controlled verification status."
+    },
+    "/organizations/{orgId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/OrganizationMember" },
+      "description": "Organization team members."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Publicly verifiable certificate records without private emails."
+    },
+    "/certificates/{certId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/CertificatePrivate" },
+      "description": "Private recipient contact email isolated to issuer and admin."
+    },
+    "/certificates/{certId}/history/{revisionId}": {
+      "schema": { "$ref": "#/entities/CertificateHistory" },
+      "description": "Append-only issuance and revision history."
+    },
+    "/verificationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/VerificationLog" },
+      "description": "Per-user certificate verification request history."
+    },
+    "/abuseReports/{reportId}": {
+      "schema": { "$ref": "#/entities/AbuseReport" },
+      "description": "Abuse and dispute reports for admin review."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only platform security audit log."
+    }
+  }
+}
